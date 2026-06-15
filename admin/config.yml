@@ -1,0 +1,94 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Where uploaded images are stored in your repo
+media_folder: "images/uploads"
+# The URL path used in the browser to access uploaded images
+public_folder: "/images/uploads"
+
+# Slug settings — how filenames are generated
+slug:
+  encoding: "ascii"
+  clean_accents: true
+
+collections:
+  - name: "products"
+    label: "Products"
+    description: "Add, edit, or remove jewellery items from your catalog. Changes will go live within 1–2 minutes after saving."
+    files:
+      - label: "Jewellery Catalog"
+        name: "catalog"
+        file: "data/products.json"
+        fields:
+          - label: "Products"
+            name: "products"
+            widget: "list"
+            label_singular: "Product"
+            summary: "{{fields.name}} — ₹{{fields.price}} ({{fields.status}})"
+            fields:
+              - label: "Product ID"
+                name: "id"
+                widget: "string"
+                hint: "A unique ID with no spaces. Example: p016. Do not change once set."
+
+              - label: "Product Name"
+                name: "name"
+                widget: "string"
+                hint: "e.g. Kundan Jhumka Set"
+
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                options:
+                  - { label: "Jhumkas", value: "jhumkas" }
+                  - { label: "Rings", value: "rings" }
+                  - { label: "Chains", value: "chains" }
+                  - { label: "Bangles", value: "bangles" }
+                  - { label: "Necklaces", value: "necklaces" }
+                  - { label: "Earrings", value: "earrings" }
+                  - { label: "Anklets", value: "anklets" }
+
+              - label: "Price (₹)"
+                name: "price"
+                widget: "number"
+                value_type: "int"
+                min: 1
+                hint: "Enter price in Indian Rupees, numbers only. e.g. 1299"
+
+              - label: "Product Photo"
+                name: "photo"
+                widget: "image"
+                hint: "Upload a clear, well-lit photo of the product. Square images (1:1) work best."
+
+              - label: "Short Video (optional)"
+                name: "video"
+                widget: "file"
+                required: false
+                hint: "Upload a short video (MP4 format, under 15 seconds). Leave blank if not needed."
+                default: ""
+
+              - label: "Dimensions"
+                name: "dimensions"
+                widget: "string"
+                hint: "e.g. 5 cm drop, 2.5 cm diameter  OR  Adjustable, fits sizes 5–8"
+
+              - label: "Materials"
+                name: "materials"
+                widget: "string"
+                hint: "e.g. Gold-plated brass, Kundan stones, Freshwater pearl drops"
+
+              - label: "Stock Status"
+                name: "status"
+                widget: "select"
+                options:
+                  - { label: "✅ Available", value: "available" }
+                  - { label: "❌ Sold Out", value: "sold-out" }
+                default: "available"
+
+              - label: "Description (optional)"
+                name: "description"
+                widget: "text"
+                required: false
+                hint: "A short description of the product. 1–2 sentences."
+                default: ""
